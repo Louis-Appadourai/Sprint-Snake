@@ -1,0 +1,291 @@
+/* ---------------------------------------- */
+/* ----------------- BODY ----------------- */
+/* ---------------------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100%;
+    background-color: #800000;
+    background-image: url("./img/background.png");
+    background-size: cover;
+}
+
+
+
+
+/* ---------------------------------------- */
+/* ----------------- MAIN ----------------- */
+/* ---------------------------------------- */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+}
+
+h1 {
+    font-family: "Rubik Moonrocks", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 60px;
+    color: white;
+}
+
+/* ------- BOUTONS LEVEL REJOUER */ 
+.settingsGame{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+/*----- MODAL level */
+.levelModal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.75),rgba(20, 40, 20, 0.85));
+}
+
+.box {
+    position: relative;
+    background: linear-gradient(145deg, #fffaf0, #f3e6d0);
+    padding: 45px 50px;
+    border-radius: 10px;
+    border: 4px solid #b30000;
+    text-align: center;
+}
+
+.title {
+    margin-bottom: 30px;
+    font-size: 32px;
+    color: #b30000;
+}
+
+.btnlevel  {
+    display: block;
+    margin: 12px auto;
+    width: 200px;
+    padding: 14px 0;
+    border-radius: 30px;
+    border: none;
+    color: white;
+    background: linear-gradient(145deg, #0b6623, #128a35);
+    background-color: #CC9901;
+    font-weight: bold;
+}
+.btnlevel:hover {
+    background: linear-gradient(145deg, #c1121f, #e63946);
+}
+
+
+/*---- bouton jouer rejouer */
+.btnStartingGame{
+    display: flex;
+    gap: 10px;
+}
+
+.btnStartingGame #starting {
+    display: flex;
+    align-self: center;
+    padding: 10px 25px;
+    color: white;
+    background-color: #081301;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+}
+
+#starting:hover {
+    background-color: #9E3A33;
+}
+
+#restarting:hover {
+    background-color: #9E3A33;
+}
+
+.btnStartingGame #restarting {
+    display: none;    
+    padding: 10px 20px;
+    color: white;
+    background-color: #081301;
+    border-radius: 10px;
+    border: none;
+}
+
+
+
+/* ----------- ZONE JEUX SCORE */
+.boardGameScore{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 100px;
+}
+
+.boardGameScore img {
+    position: absolute;
+    top: 90px;
+    height: 90%;
+    width: 95%;
+}
+
+/* ---- canvas PARTIE CENTRE */
+#squareAroundBoard {
+    display: flex;
+    margin: 0 auto;
+    justify-content: center;
+    align-items: center;
+    background-color: #6B8E23;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 25px 50px rbga(0,0,0,0.8);
+}
+
+#snakeBoard {
+    width: 450px;
+    height: 450px;
+}
+
+
+
+/*--- regles du jeux - PARTIE GAUCHE */
+.rules {
+    width: 300px;
+    background-color: #FDF5E6;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.rules h2{
+    text-align: center;
+    font-weight: bold;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.goal {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+.goal span {
+    font-weight: bold;
+}
+
+.leveltext {
+    text-align: center;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.stepbystep {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.rules ul:last-of-type{
+    list-style-type: none;
+}
+
+
+
+
+/* --- score : PARTIE DROITE */
+#bestScore {
+    width: 300px;
+    height: 433px;
+    padding: 20px;
+    background-color: #FDF5E6;
+    border-radius: 15px;
+    overflow: scroll;
+}
+
+/* FORUM : comment enlever barre des scrolls : https://blog.openreplay.com/fr/masquer-barres-defilement-css-exemples-pratiques*/
+#bestScore::-webkit-scrollbar {
+  display: none;
+}
+
+#bestScore #baseP {
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* score ajt dans le localStorage*/
+#bestScore .userScore {
+    text-align: left;
+    font-size: larger;
+    font-style: italic;
+    color: darkred;
+}
+
+
+/* ---------------- CSS A AJOUTER */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(128, 0, 0, 0.85);
+    background: linear-gradient(rgba(0, 0, 0, 0.75),rgba(20, 40, 20, 0.85));
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modalContent {
+    position: relative;
+    background: #fff8f0;
+    padding: 30px 40px;
+    border-radius: 10px;
+    border: 5px solid #172514;
+    text-align: center;
+}
+
+#modalMessage {
+    font-size: 1.5rem;
+    color: #8b0000;
+    margin-bottom: 25px;
+    white-space: pre-line;
+}
+
+.modalContent button {
+    margin: 0 auto;
+    padding: 12px 30px;
+    background-color: #146314;
+    color: white;
+    border-radius: 50px;
+    border: 2px solid #0d3d0d;
+}
+
+.modalContent button:hover {
+    background-color: #1e8b1e;
+}
+
+.modalContent::before {
+    content: "❄️";
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 2rem;
+    color: #8b0000;
+    opacity: 0.7;
+}

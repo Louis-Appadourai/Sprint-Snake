@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Snake</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+Moonrocks&display=swap" rel="stylesheet">
+    <script type="module" src="main.js" defer></script>
+    <link rel="stylesheet" href="main.css" type="text/css" />
+</head>
+
+<body>
+    <main class = "container">
+        <h1>Snake Game - Edition Noel</h1>
+        <!-- BOUTONS PARAMETRES JEUX -->
+        <div class= "settingsGame">
+            <div class="btnStartingGame">
+                <button id ="starting">Jouer</button>
+                <button id ="restarting">Rejouer</button>
+            </div>
+        </div>
+        
+        <!-- JEUX PLATEAUX -->
+        <div class= "boardGameScore">
+            <div class= "rules">
+                <h2>Regles du Snake</h2>
+                <p class= "goal"><span>Objectif :</span> Manger le maximum de fruit pour faire grandir le serpent sans le faire se cogner contre les murs ou lui-même.</p>
+                <p class="leveltext">Niveau de difficulté :</p>
+                <ul>
+                    <li>Facile : vitesse du serpent lente</li>
+                    <li>Moyen : vitesse du serpent modérée</li>
+                    <li>Dur : vitesse du serpent rapide</li>
+                </ul>
+                <p class="stepbystep">Règles de base : </p>
+                <ul>
+                    <li>1. Utilise les flèches pour déplacer le serpent.</li>
+                    <li>2. Chaque pomme mangée augmente la longueur du serpent.</li>
+                    <li>3. Si le serpent touche un mur ou sa propre queue, le jeu est terminé.</li>
+                    <li>4. Le score correspond au nombre de pommes mangées.</li>
+                </ul>
+            </div>
+            
+            <div id = "squareAroundBoard">
+                <canvas id="snakeBoard" width="300" height="300"></canvas>
+            </div>
+            
+            <div id = "bestScore">
+                <p id = "baseP">Meilleur(s) score(s) :</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
